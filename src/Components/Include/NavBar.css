@@ -1,0 +1,97 @@
+.custom-navbar {
+    background-color:  #66ff66; /* Light green background color */
+  }
+  
+  .custom-brand-text {
+    font-size: 30px; /* Increase font size */
+    font-weight: bold; /* Make font bold */
+    font-family: 'Arial', sans-serif; /* Apply a stylish font */
+    color: #666666; /* Change text color to green */
+    vertical-align: middle;
+    
+  }
+  
+  .custom-nav-link {
+    color: #6edb5e; /* Change text color to green */
+    font-size: 1.1rem; /* Increase the font size */
+    
+  }
+  
+  .custom-nav-link:hover {
+    color:  #546558; /* Change text color to gray on hover */
+
+  }
+
+  .brand-icon {
+    width: 60px; /* Adjust the width as needed */
+    height: auto; /* Maintain aspect ratio */
+    margin-right: 20px; /* Adjust margin as needed */
+  }
+  /* In NavBar.css */
+  .custom-search-bar {
+    display: flex;
+    margin-top: 10px;
+    justify-content: flex-end !important; /* Align search bar to the right */
+    margin-right: 0px;
+    
+  }
+  
+  .search-bar input {
+    padding: 8px; /* Add padding to input */
+    border: 1px solid #ccc; /* Add border */
+    border-radius: 20px; /* Add border-radius */
+    margin-right: 5px; /* Add some space between input and button */
+  }
+  
+  .search-bar button {
+    padding: 8px 12px; /* Add padding */
+    background-color: #329c3d; /* Add background color */
+    color: #fff; /* Add text color */
+    border: none; /* Remove border */
+    border-radius: 20px; /* Add border-radius */
+    cursor: pointer; /* Change cursor to pointer */
+  }
+  
+  .search-bar button:hover {
+    background-color: #026c31; /* Change background color on hover */
+  }
+  .custom-search-bar {
+  display: flex; /* Use flexbox to align input and button horizontally */
+  margin-top: 10px; /* Adjust as needed */
+  justify-content: flex-end; /* Align search bar to the right */
+}
+
+.custom-search-bar input {
+  padding: 8px; /* Add padding to input */
+  border: 1px solid #ccc; /* Add border */
+  border-radius: 20px; /* Add border-radius */
+  margin-right: 5px; /* Add some space between input and button */
+}
+
+.custom-search-bar button {
+  padding: 8px 12px; /* Add padding */
+  background-color: #329c3d; /* Add background color */
+  color: #fff; /* Add text color */
+  border: none; /* Remove border */
+  border-radius: 20px; /* Add border-radius */
+  cursor: pointer; /* Change cursor to pointer */
+}
+
+.custom-search-bar button:hover {
+  background-color: #026c31; /* Change background color on hover */
+}
+  /* Separate links and search bar into different lines */
+.navbar-collapse {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .searchBar {
+    display: flex;
+    justify-content: flex-end; /* Align search bar to the right */
+    margin-top: 10px; /* Adjust as needed */
+    margin-right: 0px; /* Adjust the right margin as needed */
+  }
+  
+  
+  
