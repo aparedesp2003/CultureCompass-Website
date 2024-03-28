@@ -44,5 +44,8 @@
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
-  }
+  },
+  "overrides": {
+    "svgo": "^3.2.0"
+  }  
 }
