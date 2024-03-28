@@ -45,7 +45,7 @@ function SignUp() {
 
             if (response.ok) {
                 alert("User Successfully Created!");
-                navigate('/'); // Redirect after clicking "OK" in the alert
+                navigate('/login'); // Redirect after clicking "OK" in the alert
             } else {
                 const error = await response.json();
                 alert(`Failed to create user: ${error.message}`);
