@@ -7,7 +7,7 @@ import Home from './Components/Pages/Home';
 import Surveys from './Components/Pages/Surveys';
 import Scoreboard from './Components/Pages/Scoreboard';
 
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 
 function App() {
