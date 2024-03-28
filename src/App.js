@@ -16,7 +16,7 @@ function App() {
       <div className="App">
         <Routes>
           {/* Redirect to login page by default */}
-          <Route path="/" element={<Navigate to="/login" />} />
+          <Route path="/" element={<Home />} />
           {/* Public routes without NavBar */}
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
