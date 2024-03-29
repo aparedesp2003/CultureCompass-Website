@@ -1,27 +1,62 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './LoginStyles.css'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 function Login() {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [rememberMe, setRememberMe] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
+    const navigate = useNavigate();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const response = await fetch('http://localhost:3001/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, rememberMe })
+            });
+
+
+
+            if (response.ok) {
+                const data = await response.json();
+                if (rememberMe) {
+                    localStorage.setItem('loggedIn', 'true');
+                    // Make sure 'data.firstName' is correctly retrieved here
+                    localStorage.setItem('firstName', data.firstName); // Double-check this line
+                }
+                navigate('/');
+            } else {
+                const errorData = await response.json();
+                setErrorMessage(errorData.message || 'Failed to log in');
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            setErrorMessage('Failed to log in');
+        }
+    };
     return (
         <div className='login template d-flex justify-content-center align-items-center vh-100 bg-secondary'>
             <div className=' form_container p-5 rounded bg-white'>
-                <form>
+                <form onSubmit={handleSubmit}>
                     <h3 className='text-center'>Log In</h3>
                     <div className='mb-2'>
                         <label htmlFor='email'>Email</label>
-                        <input type='email' placeholder='Enter Email' className='form-control' />
+                        <input type='email' placeholder='Enter Email' className='form-control' value={email} onChange={(e) => setEmail(e.target.value)} />
                     </div>
                     <div className='mb-2'>
                         <label htmlFor='password'>Password</label>
-                        <input type='password' placeholder='Enter Password' className='form-control'></input>
+                        <input type='password' placeholder='Enter Password' className='form-control' value={password} onChange={(e) => setPassword(e.target.value)} />
                     </div>
-                    <div className='mb-2'>
-                        <input type='checkbox' className='custom-control custom-checkbox' id='check' />
-                        <label htmlFor='check' className='custom-input-label ms-2'>
+                    <div className='mb-2 form-check'>
+                        <input type='checkbox' className='form-check-input' id='check' checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} />
+                        <label htmlFor='check' className='form-check-label'>
                             Remember me
                         </label>
                     </div>
+                    {errorMessage && <p className="text-danger">{errorMessage}</p>}
                     <div className='d-grid'>
                         <button className='btn btn-success'>Sign In</button>
                     </div>

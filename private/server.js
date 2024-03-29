@@ -52,6 +52,25 @@ app.post('/signup', async (req, res) => {
     }
 });
 
+// Login Route
+app.post('/login', async (req, res) => {
+    try {
+        const user = await User.findOne({ email: req.body.email });
+        if (user && await bcrypt.compare(req.body.password, user.password)) {
+            // Make sure to send back the firstName in the response
+            res.json({
+                message: "Logged in successfully!",
+                firstName: user.firstName
+            });
+        } else {
+            res.status(401).json({ message: "Invalid email or password" });
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        res.status(500).json({ message: "Server error during login" });
+    }
+});
+
 app.get('/', (req, res) => {
     res.send('Hello World!');
 });
