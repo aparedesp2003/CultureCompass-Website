@@ -12,7 +12,7 @@ function NavBar() {
   return (
     <Navbar expand="lg" className=" bg-light-green custom-navbar">
       <Container>
-        <Navbar.Brand as={Link} to="/" className="custom-brand"> <img src={CultureCompassIconNBG} alt="Culture Compass Icon" className="brand-icon" /><strong className="custom-brand-text">CultureCompass</strong>
+        <Navbar.Brand as={Link} to="/" className="custom-brand"> <img src={CultureCompassIconNBG} alt="Culture Compass Icon" className="brand-icon" /><strong className="custom-brand-text">Culture Compass</strong>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav" className="navbar-collapse">
