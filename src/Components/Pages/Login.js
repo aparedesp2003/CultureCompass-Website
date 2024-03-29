@@ -63,7 +63,6 @@ function Login() {
                     <p className='text-end mt-2'>
                         <Link to="/forgot-password">Forgot Password?</Link>
                         <Link to="/signup" className='ms-2'>Sign Up</Link>
-                        <Link to="/" className='ms-2'>Return Home</Link>
                     </p>
                 </form>
             </div>

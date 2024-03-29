@@ -6,6 +6,7 @@ import NavBar from './Components/Include/NavBar.js';
 import Home from './Components/Pages/Home';
 import Surveys from './Components/Pages/Surveys';
 import Scoreboard from './Components/Pages/Scoreboard';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -13,6 +14,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 function App() {
   return (
     <Router>
+      <NavBar />
       <div className="App">
         <Routes>
           {/* Redirect to login page by default */}

@@ -124,9 +124,6 @@ function SignUp() {
                     <p className='text-end mt-2'>
                         Already Registered?<Link to="/login" className='ms-2'>Log In</Link>
                     </p>
-                    <p className='text-end mt-2'>
-                        Want to Return Home?<Link to="/" className='ms-2'>Return Home</Link>
-                    </p>
                 </form>
             </div>
         </div>
