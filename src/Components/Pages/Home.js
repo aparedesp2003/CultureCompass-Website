@@ -29,12 +29,15 @@ function Home() {
     <div className='container'>
       <div className='card mt-4'>
         <div className='card-body'>
-          <h2>Culture Compass Home Page</h2>
+          <h2>Welcome to Culture Compass!</h2>
+          <p>Embark on a journey of cultural discovery, understanding, and connection. Explore surveys, view scoreboards,
+            and engage with a community that celebrates the diversity of cultures around the world.
+            Let's navigate the rich tapestry of human culture together.</p>
           {/* Conditional rendering based on login status */}
           {isLoggedIn ? (
             <p>Welcome back, {userName}!</p>
           ) : (
-            <p>Welcome to Culture Compass! Please log in or sign up.</p>
+            <p>Please log in or sign up using the buttons below.</p>
           )}
         </div>
       </div>
