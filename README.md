@@ -2,9 +2,10 @@
 
 In the project directory, you can run:
 
-### `npm start`
+### `npm run start:both`
 
-Runs the app in the development mode and also runs the backend server.\
+Serves the built app and runs the backend at the same time.\
+Run the command `npm run build` for this command to work properly/
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
 The page will reload when you make changes.\
