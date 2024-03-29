@@ -24,7 +24,8 @@
     "eject": "react-scripts eject",
     "start:backend": "node private/server.js",
     "start:frontend": "react-scripts start",
-    "start:both": "concurrently \"npm run start:backend\" \"npm run serve:frontend\""
+    "start:both": "concurrently \"npm run start:backend\" \"npm run serve:frontend\"",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\""
   },
   "eslintConfig": {
     "extends": [
