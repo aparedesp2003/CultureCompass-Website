@@ -1,7 +1,9 @@
 import React from 'react';
+import { Container } from 'react-bootstrap';
 
 function PhillipinesSection() {
   return (
+    <Container>
     <div className='container'>
       <div className='card mt-4'>
         <div className='card-body'>
@@ -17,11 +19,19 @@ function PhillipinesSection() {
             northeast, Palau to the east and southeast, Indonesia to the south,
             Malaysia to the southwest, Vietnam to the west, and China to the
             northwest. It is the world's twelfth-most-populous country, with
-            diverse ethnicities and cultures.
+            diverse ethnicities and 
+            cultures.
           </p>
+        </div>
+        <div className='ratio ratio-16x9'>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/mhYbH56Yxyk?si=BprOuuFtGEJ_wcwJ" title="YouTube video player" 
+        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        referrerpolicy="strict-origin-when-cross-origin" allowFullScreen>
+        </iframe>
         </div>
       </div>
     </div>
+    </Container>
   );
 }
 
