@@ -2,6 +2,11 @@
 
 In the project directory, you can run:
 
+### `npm install`
+
+Installs all dependencies required to run the app.
+Make sure to run this command in the root and in the "private" directory.
+
 ### `npm start`
 
 Starts the app in development mode.\
