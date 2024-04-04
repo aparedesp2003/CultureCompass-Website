@@ -6,6 +6,7 @@ import Navbar from 'react-bootstrap/Navbar';
 import './NavBar.css';
 import CultureCompassIconNBG from '../Images/CCLogoNBG.png';
 import SearchBar from './SearchBar';
+import { useAuth } from '../../AuthContext';
 
 
 function NavBar() {
