@@ -21,6 +21,8 @@ function NavBar() {
   };
 
   return (
+
+    // Navbar Functions are here!!!
     <Navbar expand="lg" className="bg-light-green custom-navbar">
       <Container>
         <Navbar.Brand as={Link} to="/" className="custom-brand">
