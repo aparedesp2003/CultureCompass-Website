@@ -1,6 +1,6 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import './LoginStyles.css';
+import './../LoginStyles.css';
 
 function VenezuelaSection() {
   return (
