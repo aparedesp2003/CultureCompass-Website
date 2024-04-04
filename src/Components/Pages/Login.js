@@ -1,12 +1,14 @@
-import React, { useState } from 'react'
-import './LoginStyles.css'
-import { Link, useNavigate } from 'react-router-dom'
+import React, { useState } from 'react';
+import { useAuth } from '../../AuthContext';
+import './LoginStyles.css';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
+    const { login } = useAuth(); // Use the login function from useAuth
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
@@ -18,15 +20,16 @@ function Login() {
                 body: JSON.stringify({ email, password, rememberMe })
             });
 
-
-
             if (response.ok) {
                 const data = await response.json();
                 if (rememberMe) {
                     localStorage.setItem('loggedIn', 'true');
-                    // Make sure 'data.firstName' is correctly retrieved here
-                    localStorage.setItem('firstName', data.firstName); // Double-check this line
+                    localStorage.setItem('firstName', data.firstName); // Assuming the server response includes the firstName
+                    // Update the global state with the user's name
+                    login(data.firstName);
                 }
+
+                alert('Logged in successfully!');
                 navigate('/');
             } else {
                 const errorData = await response.json();
@@ -70,4 +73,4 @@ function Login() {
     )
 }
 
-export default Login
+export default Login;

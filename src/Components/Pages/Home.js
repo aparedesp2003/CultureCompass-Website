@@ -1,29 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import './LoginStyles.css';
-import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../AuthContext'; // Make sure the import path is correct
 
 function Home() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [userName, setUserName] = useState('');
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const loggedIn = localStorage.getItem('loggedIn');
-    if (loggedIn) {
-      setIsLoggedIn(true);
-      const firstName = localStorage.getItem('firstName'); // Ensure this matches the key you used to store the name
-      setUserName(firstName);
-    }
-  }, []);
-
-  const handleLogout = () => {
-    // Clear user session from localStorage
-    localStorage.removeItem('loggedIn');
-    localStorage.removeItem('firstName'); // Clear the stored name
-    setIsLoggedIn(false);
-    alert('Logged out successfully!');
-    navigate('/login'); // Redirect to login page
-  };
+  const { isLoggedIn, userName } = useAuth(); // Use the context to access isLoggedIn and userName
 
   return (
     <div className='container'>
@@ -33,28 +13,14 @@ function Home() {
           <p>Embark on a journey of cultural discovery, understanding, and connection. Explore surveys, view scoreboards,
             and engage with a community that celebrates the diversity of cultures around the world.
             Let's navigate the rich tapestry of human culture together.</p>
-          {/* Conditional rendering based on login status */}
+          {/* Use isLoggedIn and userName from AuthContext */}
           {isLoggedIn ? (
             <p>Welcome back, {userName}!</p>
           ) : (
-            <p>Please log in or sign up using the buttons below.</p>
+            <p>Please log in or sign up using the navigation bar above.</p>
           )}
         </div>
       </div>
-      {isLoggedIn ? (
-        <div className='btn btn-primary mt-4' onClick={handleLogout}>
-          Logout
-        </div>
-      ) : (
-        <>
-          <div className='btn btn-primary mt-4 me-2'>
-            <Link to="/login" className='text-white'>Login</Link>
-          </div>
-          <div className='btn btn-primary mt-4'>
-            <Link to="/signup" className='text-white'>Sign Up</Link>
-          </div>
-        </>
-      )}
     </div>
   );
 }

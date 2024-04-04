@@ -10,23 +10,27 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
+import { AuthProvider } from './AuthContext.js';
+
 
 function App() {
   return (
-    <Router>
-      <NavBar />
-      <div className="App">
-        <Routes>
-          {/* Redirect to login page by default */}
-          <Route path="/" element={<Home />} />
-          {/* Public routes without NavBar */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          {/* Protected routes with NavBar */}
-          <Route element={<ProtectedRoutes />} />
-        </Routes>
-      </div>
-    </Router>
+    <AuthProvider>
+      <Router>
+        <NavBar />
+        <div className="App">
+          <Routes>
+            {/* Redirect to login page by default */}
+            <Route path="/" element={<Home />} />
+            {/* Public routes without NavBar */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            {/* Protected routes with NavBar */}
+            <Route element={<ProtectedRoutes />} />
+          </Routes>
+        </div>
+      </Router>
+    </AuthProvider>
   );
 }
 
