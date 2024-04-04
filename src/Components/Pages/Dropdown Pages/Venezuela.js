@@ -2,7 +2,7 @@ import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './../LoginStyles.css';
 
-function VenezuelaSection() {
+function Venezuela() {
   return (
     <div className='Venezuelacontainer'>
       <div className='card mt-4'>
@@ -20,4 +20,4 @@ function VenezuelaSection() {
   );
 }
 
-export default VenezuelaSection;
+export default Venezuela;
