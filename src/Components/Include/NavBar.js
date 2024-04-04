@@ -7,6 +7,7 @@ import './NavBar.css';
 import CultureCompassIconNBG from '../Images/CCLogoNBG.png';
 import SearchBar from './SearchBar';
 import { useAuth } from '../../AuthContext';
+import DropdownMenu from './DropdownMenu';
 
 
 function NavBar() {
@@ -49,6 +50,7 @@ function NavBar() {
           <div className='searchBar'>
             {/* Include the SearchBar component here */}
             <SearchBar className="custom-search-bar" />
+            <DropdownMenu className="dropdown-menu" />
           </div>
         </Navbar.Collapse>
       </Container>

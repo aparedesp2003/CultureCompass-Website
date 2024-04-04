@@ -23,13 +23,15 @@ function App() {
         <NavBar />
         <div className="App">
           <Routes>
-            {/* Redirect to login page by default */}
             <Route path="/" element={<Home />} />
-            {/* Public routes without NavBar */}
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/CanadaSection" element={<CanadaSection />} />
+            <Route path="/ChinaSection" element={<ChinaSection />} />
+            <Route path="/PhillipinesSection" element={<PhillipinesSection />} />
+            <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
             {/* Protected routes with NavBar */}
-            <Route element={<ProtectedRoutes />} />
+            {ProtectedRoutes()}
           </Routes>
         </div>
       </Router>
@@ -54,10 +56,10 @@ function ProtectedRoutes() {
                   <Route path="/" element={<Home />} />
                   <Route path="/surveys" element={<Surveys />} />
                   <Route path="/scoreboard" element={<Scoreboard />} />
-                  <Route path="/CanadaSection" component={CanadaSection} />
-                  <Route path="/ChinaSection" component={ChinaSection} />
-                  <Route path="/PhillipinesSection" component={PhillipinesSection} />
-                  <Route path="/VenezuelaSection" component={VenezuelaSection} />
+                  <Route path="/CanadaSection" element={<CanadaSection />} />
+                  <Route path="/ChinaSection" element={<ChinaSection />} />
+                  <Route path="/PhillipinesSection" element={<PhillipinesSection />} />
+                  <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
                 </Routes>
               </>
             }
