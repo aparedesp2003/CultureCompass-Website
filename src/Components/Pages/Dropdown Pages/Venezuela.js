@@ -14,6 +14,7 @@ function VenezuelaSection() {
                 area of 916,445 km2, and its population to be around
                 30 million habitants.
             </p>
+            {/* Mano tengo fe */}
        </div>
      </div>
     </div>
