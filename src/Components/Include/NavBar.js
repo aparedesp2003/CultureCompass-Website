@@ -6,7 +6,7 @@ import Navbar from 'react-bootstrap/Navbar';
 import './NavBar.css';
 import CultureCompassIconNBG from '../Images/CCLogoNBG.png';
 import SearchBar from './SearchBar';
-
+import DropdownMenu from './DropdownMenu';
 
 function NavBar() {
   return (
@@ -26,6 +26,7 @@ function NavBar() {
           <div className='searchBar'>
             {/* Include the SearchBar component here */}
             <SearchBar className="custom-search-bar" />
+            <DropdownMenu className="dropdown-countries-button"></DropdownMenu>
           </div>
         </Navbar.Collapse>
       </Container>

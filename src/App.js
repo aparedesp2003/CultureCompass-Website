@@ -7,7 +7,10 @@ import Home from './Components/Pages/Home';
 import Surveys from './Components/Pages/Surveys';
 import Scoreboard from './Components/Pages/Scoreboard';
 import 'bootstrap/dist/css/bootstrap.min.css';
-
+import VenezuelaSection from './Components/Pages/Dropdown Pages/Venezuela.js';
+import CanadaSection from './Components/Pages/Dropdown Pages/Canada.js';
+import ChinaSection from './Components/Pages/Dropdown Pages/China.js';
+import PhillipinesSection from './Components/Pages/Dropdown Pages/Phillipines.js';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 
@@ -47,6 +50,10 @@ function ProtectedRoutes() {
                   <Route path="/" element={<Home />} />
                   <Route path="/surveys" element={<Surveys />} />
                   <Route path="/scoreboard" element={<Scoreboard />} />
+                  <Route path="/CanadaSection" component={CanadaSection} />
+                  <Route path="/ChinaSection" component={ChinaSection} />
+                  <Route path="/PhillipinesSection" component={PhillipinesSection} />
+                  <Route path="/VenezuelaSection" component={VenezuelaSection} />
                 </Routes>
               </>
             }

@@ -1,3 +1,7 @@
+h2 {
+  color: black;
+}
+
 .custom-navbar {
   background-color: #66ff66;
   /* Light green background color */
@@ -135,4 +139,10 @@
   /* Adjust as needed */
   margin-right: 0px;
   /* Adjust the right margin as needed */
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: calc(100% - 50px);
 }
