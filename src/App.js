@@ -56,10 +56,10 @@ function ProtectedRoutes() {
                   <Route path="/" element={<Home />} />
                   <Route path="/surveys" element={<Surveys />} />
                   <Route path="/scoreboard" element={<Scoreboard />} />
-                  <Route path="/CanadaSection" element={CanadaSection} />
-                  <Route path="/ChinaSection" element={ChinaSection} />
-                  <Route path="/PhillipinesSection" element={PhillipinesSection} />
-                  <Route path="/VenezuelaSection" element={VenezuelaSection} />
+                  <Route path="/CanadaSection" element={<CanadaSection />} />
+                  <Route path="/ChinaSection" element={<ChinaSection />} />
+                  <Route path="/PhillipinesSection" element={<PhillipinesSection />} />
+                  <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
                 </Routes>
               </>
             }
