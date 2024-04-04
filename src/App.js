@@ -23,13 +23,11 @@ function App() {
         <NavBar />
         <div className="App">
           <Routes>
-            {/* Redirect to login page by default */}
             <Route path="/" element={<Home />} />
-            {/* Public routes without NavBar */}
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             {/* Protected routes with NavBar */}
-            <Route element={<ProtectedRoutes />} />
+            {ProtectedRoutes()}
           </Routes>
         </div>
       </Router>
