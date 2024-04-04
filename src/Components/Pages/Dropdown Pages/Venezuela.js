@@ -4,7 +4,7 @@ import './../LoginStyles.css';
 
 function Venezuela() {
   return (
-    <div className='Venezuelacontainer'>
+    <div className='container'>
       <div className='card mt-4'>
         <div className='card-body'>
           <h2>Venezuela Section</h2>
