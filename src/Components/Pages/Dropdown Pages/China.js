@@ -16,6 +16,10 @@ function ChinaSection() {
             special administrative regions. Beijing is the national capital, while
             Shanghai is its most populous city and largest financial center.
           </p>
+          <p>
+            The current gobernor of the country is Xi Jimping, who assumend the power
+            in November 2012.
+          </p>
         </div>
         <div className='ratio ratio-4x3'>
           <iframe width="400" height="400" src="https://www.youtube.com/embed/q7JK5Vxf_VQ?si=t3v2EVWzAW1mC5Eq" title="YouTube video player" 
@@ -24,6 +28,7 @@ function ChinaSection() {
             </iframe>
         </div>
       </div>
+      <br></br>
     </Container>
   );
 }

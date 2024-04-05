@@ -9,7 +9,6 @@ import SearchBar from './SearchBar';
 import { useAuth } from '../../AuthContext';
 import DropdownMenu from './DropdownMenu';
 
-
 function NavBar() {
   const { isLoggedIn, logout } = useAuth();
   const navigate = useNavigate();
@@ -22,7 +21,6 @@ function NavBar() {
   };
 
   return (
-
     // Navbar Functions are here!!!
     <Navbar expand="lg" className="bg-light-green custom-navbar">
       <Container>
@@ -50,7 +48,8 @@ function NavBar() {
           <div className='searchBar'>
             {/* Include the SearchBar component here */}
             <SearchBar className="custom-search-bar" />
-            <DropdownMenu className="dropdown-menu" />
+            {/* Include the DropdownMenu component here */}
+            <DropdownMenu />
           </div>
         </Navbar.Collapse>
       </Container>
