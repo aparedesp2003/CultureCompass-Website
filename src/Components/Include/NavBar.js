@@ -30,8 +30,11 @@ function NavBar() {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
+          <Nav className="ms-auto custom-nav-group">
             <Nav.Link as={Link} to="/" className="custom-nav-link"><strong>Home</strong></Nav.Link>
+            <div className='dropdownMenu'>
+              <DropdownMenu />
+            </div>
             <Nav.Link as={Link} to="/surveys" className="custom-nav-link"><strong>Surveys</strong></Nav.Link>
             <Nav.Link as={Link} to="/scoreboard" className="custom-nav-link"><strong>Scoreboard</strong></Nav.Link>
             {/* Other navigation links */}
@@ -46,10 +49,7 @@ function NavBar() {
             )}
           </Nav>
           <div className='searchBar'>
-            {/* Include the SearchBar component here */}
             <SearchBar className="custom-search-bar" />
-            {/* Include the DropdownMenu component here */}
-            <DropdownMenu />
           </div>
         </Navbar.Collapse>
       </Container>

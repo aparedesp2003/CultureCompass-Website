@@ -25,7 +25,7 @@ h2 {
   /* Change text color to green */
   font-size: 1.1rem;
   /* Increase the font size */
-
+  margin-right: 1rem;
 }
 
 .custom-nav-link:hover {
@@ -86,11 +86,8 @@ h2 {
 
 .custom-search-bar {
   display: flex;
-  /* Use flexbox to align input and button horizontally */
-  margin-top: 10px;
-  /* Adjust as needed */
+  margin-top: 5px;
   justify-content: flex-end;
-  /* Align search bar to the right */
 }
 
 .custom-search-bar input {
@@ -127,22 +124,23 @@ h2 {
 /* Separate links and search bar into different lines */
 .navbar-collapse {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  /* Align children horizontally */
+  justify-content: space-between;
+  /* Distribute space between items */
+  align-items: center;
+  /* Vertically center items */
 }
 
 .searchBar {
-  display: flex;
-  justify-content: flex-end;
-  /* Align search bar to the right */
-  margin-top: 10px;
-  /* Adjust as needed */
-  margin-right: 0px;
-  /* Adjust the right margin as needed */
+  margin-left: 10px;
 }
 
-.dropdown-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: calc(100% - 50px);
+.dropdownMenu {
+  margin-right: 15px;
+}
+
+.custom-nav-group {
+  display: flex;
+  align-items: center;
 }
