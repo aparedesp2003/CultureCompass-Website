@@ -13,7 +13,7 @@ import ChinaSection from './Components/Pages/Dropdown Pages/China.js';
 import PhillipinesSection from './Components/Pages/Dropdown Pages/Phillipines.js';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './AuthContext.js';
-import Footer from './Components/Include/Footer'; 
+import Footer from './Components/Include/Footer';
 
 
 function App() {
@@ -36,7 +36,7 @@ function App() {
             {ProtectedRoutes()}
           </Routes>
         </div>
-        <Footer/>
+        <Footer />
       </Router>
     </AuthProvider>
   );
@@ -64,7 +64,7 @@ function ProtectedRoutes() {
                   <Route path="/PhillipinesSection" element={<PhillipinesSection />} />
                   <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
                 </Routes>
-                <Footer/>
+                <Footer />
               </>
             }
           />
