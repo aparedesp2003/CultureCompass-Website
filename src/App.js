@@ -14,7 +14,7 @@ import PhillipinesSection from './Components/Pages/Dropdown Pages/Phillipines.js
 import FeedbackForm from './Components/Pages/FeedbackForm.js';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './AuthContext.js';
-import Footer from './Components/Include/Footer'; 
+import Footer from './Components/Include/Footer';
 
 
 function App() {
@@ -22,7 +22,7 @@ function App() {
     <AuthProvider>
       <Router>
         <NavBar />
-        <div className="App">
+        <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
@@ -34,8 +34,8 @@ function App() {
             {/* Protected routes with NavBar */}
             {ProtectedRoutes()}
           </Routes>
-        </div>
-        <Footer/>
+        </main>
+        <Footer />
       </Router>
     </AuthProvider>
   );
@@ -64,7 +64,7 @@ function ProtectedRoutes() {
                   <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
                   <Route path="/FeedbackForm" element={<FeedbackForm />} />
                 </Routes>
-                <Footer/>
+                <Footer />
               </>
             }
           />

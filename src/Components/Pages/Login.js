@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../AuthContext';
+import './../../App.css';
 import './LoginStyles.css';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -41,8 +42,8 @@ function Login() {
         }
     };
     return (
-        <div className='login template d-flex justify-content-center align-items-center vh-100 bg-secondary'>
-            <div className=' form_container p-5 rounded bg-white'>
+        <div className='login-page template d-flex justify-content-center align-items-center vh-100 bg-secondary'>
+            <div className='form_container p-5 rounded bg-white'>
                 <form onSubmit={handleSubmit}>
                     <h3 className='text-center'>Log In</h3>
                     <div className='mb-2'>

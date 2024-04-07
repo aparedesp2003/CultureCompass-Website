@@ -22,10 +22,10 @@ function ChinaSection() {
           </p>
         </div>
         <div className='ratio ratio-4x3'>
-          <iframe width="400" height="400" src="https://www.youtube.com/embed/q7JK5Vxf_VQ?si=t3v2EVWzAW1mC5Eq" title="YouTube video player" 
-            frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          <iframe width="400" height="400" src="https://www.youtube.com/embed/q7JK5Vxf_VQ?si=t3v2EVWzAW1mC5Eq" title="YouTube video player"
+            frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin" allowFullScreen>
-            </iframe>
+          </iframe>
         </div>
       </div>
       <br></br>
