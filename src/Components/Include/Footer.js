@@ -3,20 +3,20 @@ import './Footer.css';
 import { Link } from 'react-router-dom';
 
 function Footer() {
-    return (
-        <footer className=" footer page-footer font-small py-0">
+  return (
+    <footer className=" footer page-footer font-small py-0">
       <div className="container">
         <div className="row">
           <div className="col-md-4">
             <h5 className="text-dark">CultureCompass</h5>
-            <p className="text-dark">Explore the cultures of Canada,<br />Venezuela, China, and the Philippines<br/>with CultureCompass.</p>
+            <p className="text-dark">Explore the cultures of Canada,<br />Venezuela, China, and the Philippines<br />with CultureCompass.</p>
           </div>
           <div className="col-md-4">
             <h5>Quick Links</h5>
             <ul className="list-unstyled text-dark">
-            <li><Link to="/" className="text-dark">Home</Link></li>
-            <li><Link to="/Surveys" className="text-dark">Surveys</Link></li>
-            <li><Link to="/Scoreboard" className="text-dark">Scoreboard</Link></li>
+              <li><Link to="/" className="text-dark">Home</Link></li>
+              <li><Link to="/Surveys" className="text-dark">Surveys</Link></li>
+              <li><Link to="/Scoreboard" className="text-dark">Scoreboard</Link></li>
             </ul>
           </div>
           <div className="col-md-4">
@@ -39,7 +39,7 @@ function Footer() {
         </div>
       </div>
     </footer>
-    );
-  }
-  
-  export default Footer;
+  );
+}
+
+export default Footer;

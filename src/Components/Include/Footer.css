@@ -1,17 +1,15 @@
 .footer {
-
   background-color: #66ff66;
   /* Same background color as navbar */
+  position: relative;
   bottom: 0;
   /* Align at the bottom of the viewport */
   width: 100%;
   /* Take up the full width of the viewport */
-
-
 }
 
 .col-md-4 {
-  padding-top: 30px;
+  padding-top: 20px;
   /* Adjust the value as needed */
 }
 
