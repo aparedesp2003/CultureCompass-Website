@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import './LoginStyles.css'
+import './../../App.css';
+import './LoginStyles.css';
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
 
@@ -74,8 +75,8 @@ function SignUp() {
         setValidation(passwordMatchRequirement);
     };
     return (
-        <div className='signup template d-flex justify-content-center align-items-center vh-100 bg-secondary'>
-            <div className=' form_container p-5 rounded bg-white'>
+        <div className='signup-page template d-flex justify-content-center align-items-center vh-100 bg-secondary'>
+            <div className='form_container p-5 rounded bg-white'>
                 <form onSubmit={handleSubmit}>
                     <h3 className='text-center'>Sign Up</h3>
                     <div className='mb-2'>
