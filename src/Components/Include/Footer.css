@@ -1,21 +1,25 @@
 .footer {
-    
-    background-color: #66ff66; /* Same background color as navbar */
-    bottom: 0; /* Align at the bottom of the viewport */
-    width: 100%; /* Take up the full width of the viewport */
-    
-    
-  }
 
-  .col-md-4 {
-    padding-top: 30px; /* Adjust the value as needed */
-  }
-  .brand-icon {
-    width: 60px;
-    /* Adjust the width as needed */
-    height: auto;
-    /* Maintain aspect ratio */
-    margin-right: 0px;
-    /* Adjust margin as needed */
-  }
+  background-color: #66ff66;
+  /* Same background color as navbar */
+  bottom: 0;
+  /* Align at the bottom of the viewport */
+  width: 100%;
+  /* Take up the full width of the viewport */
 
+
+}
+
+.col-md-4 {
+  padding-top: 30px;
+  /* Adjust the value as needed */
+}
+
+.brand-icon {
+  width: 60px;
+  /* Adjust the width as needed */
+  height: auto;
+  /* Maintain aspect ratio */
+  margin-right: 0px;
+  /* Adjust margin as needed */
+}
