@@ -21,7 +21,7 @@ function App() {
     <AuthProvider>
       <Router>
         <NavBar />
-        <div className="App">
+        <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
@@ -35,7 +35,7 @@ function App() {
             {/* Protected routes with NavBar */}
             {ProtectedRoutes()}
           </Routes>
-        </div>
+        </main>
         <Footer />
       </Router>
     </AuthProvider>
