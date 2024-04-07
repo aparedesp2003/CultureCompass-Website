@@ -15,53 +15,53 @@ function Home() {
 
   return (
     <div className='container'>
-       <section id='home' className='carousel-block'>
-      <Carousel>
-        <Carousel.Item> 
-          <img img className="d-block w-100" src={Venezuela2} alt="First slide"
-          style={{ maxHeight: '400px', objectFit: 'cover', filter: 'brightness(70%) contrast(120%)' }}
-          /> 
-          <Carousel.Caption>
-            <h3>Venezuela</h3>
-            <p>Explore the vibrant culture of Venezuela and dive deeper into its traditions, 
-               customs, and history. Click 'Learn More' to embark on an enlightening journey and prepare for the exciting surveys ahead!</p>
-            <Link className='btn btn-success' to='/VenezuelaSection'>Learn More <i className='fas fa-chevron-right'></i></Link>
-          </Carousel.Caption>
-        </Carousel.Item>
-        <Carousel.Item>
-        <img img className="d-block w-100" src={Canada} alt="Second slide"
-        style={{ maxHeight: '400px', objectFit: 'cover', filter: 'brightness(70%) contrast(120%)' }}
-        />
-       <Carousel.Caption>
-            <h3>Canada</h3>
-            <p>Discover the diverse cultural tapestry of Canada, from its stunning natural landscapes to its rich multicultural 
-               heritage. Click 'Learn More' to delve into the unique traditions and experiences of this vibrant nation!</p>
-            <Link className='btn btn-success' to='/CanadaSection'>Learn More <i className='fas fa-chevron-right'></i></Link>
-          </Carousel.Caption>
-        </Carousel.Item>
-        <Carousel.Item>
-          <img img className="d-block w-100" src={China} alt="Third slide"
-          style={{ maxHeight: '400px', objectFit: 'cover', filter: 'brightness(70%) contrast(120%)' }}
-          />
-          <Carousel.Caption>
-            <h3>China</h3>
-            <p>Embark on a journey through ancient traditions and modern wonders in China. Uncover the secrets of this fascinating civilization 
-               and immerse yourself in its rich history and timeless beauty. Click 'Learn More' to explore the wonders of China!</p>
-            <Link className='btn btn-success' to='/ChinaSection'>Learn More <i className='fas fa-chevron-right'></i></Link>
-          </Carousel.Caption>
-        </Carousel.Item>
-        <Carousel.Item>
-          <img img className="d-block w-100" src={Philippines} alt="Fourth slide"
-          style={{ maxHeight: '400px', objectFit: 'cover', filter: 'brightness(70%) contrast(120%)' }}
-          />
-          <Carousel.Caption>
-            <h3>Philippines</h3>
-            <p>Experience the warmth and hospitality of the Philippines as you discover its breathtaking landscapes and vibrant culture. 
-               From its pristine beaches to its bustling cities, the Philippines offers a treasure trove of experiences waiting to be explored. Click 'Learn More' to start your adventure in the Philippines!</p>
-            <Link className='btn btn-success' to='/PhillipinesSection'>Learn More <i className='fas fa-chevron-right'></i></Link>
-          </Carousel.Caption>
-        </Carousel.Item>
-      </Carousel>
+      <section id='home' className='carousel-block'>
+        <Carousel>
+          <Carousel.Item>
+            <img img className="d-block w-100" src={Venezuela2} alt="First slide"
+              style={{ maxHeight: '400px', objectFit: 'cover', filter: 'brightness(70%) contrast(120%)' }}
+            />
+            <Carousel.Caption>
+              <h3>Venezuela</h3>
+              <p>Explore the vibrant culture of Venezuela and dive deeper into its traditions,
+                customs, and history. Click 'Learn More' to embark on an enlightening journey and prepare for the exciting surveys ahead!</p>
+              <Link className='btn btn-success' to='/VenezuelaSection'>Learn More <i className='fas fa-chevron-right'></i></Link>
+            </Carousel.Caption>
+          </Carousel.Item>
+          <Carousel.Item>
+            <img img className="d-block w-100" src={Canada} alt="Second slide"
+              style={{ maxHeight: '400px', objectFit: 'cover', filter: 'brightness(70%) contrast(120%)' }}
+            />
+            <Carousel.Caption>
+              <h3>Canada</h3>
+              <p>Discover the diverse cultural tapestry of Canada, from its stunning natural landscapes to its rich multicultural
+                heritage. Click 'Learn More' to delve into the unique traditions and experiences of this vibrant nation!</p>
+              <Link className='btn btn-success' to='/CanadaSection'>Learn More <i className='fas fa-chevron-right'></i></Link>
+            </Carousel.Caption>
+          </Carousel.Item>
+          <Carousel.Item>
+            <img img className="d-block w-100" src={China} alt="Third slide"
+              style={{ maxHeight: '400px', objectFit: 'cover', filter: 'brightness(70%) contrast(120%)' }}
+            />
+            <Carousel.Caption>
+              <h3>China</h3>
+              <p>Embark on a journey through ancient traditions and modern wonders in China. Uncover the secrets of this fascinating civilization
+                and immerse yourself in its rich history and timeless beauty. Click 'Learn More' to explore the wonders of China!</p>
+              <Link className='btn btn-success' to='/ChinaSection'>Learn More <i className='fas fa-chevron-right'></i></Link>
+            </Carousel.Caption>
+          </Carousel.Item>
+          <Carousel.Item>
+            <img img className="d-block w-100" src={Philippines} alt="Fourth slide"
+              style={{ maxHeight: '400px', objectFit: 'cover', filter: 'brightness(70%) contrast(120%)' }}
+            />
+            <Carousel.Caption>
+              <h3>Philippines</h3>
+              <p>Experience the warmth and hospitality of the Philippines as you discover its breathtaking landscapes and vibrant culture.
+                From its pristine beaches to its bustling cities, the Philippines offers a treasure trove of experiences waiting to be explored. Click 'Learn More' to start your adventure in the Philippines!</p>
+              <Link className='btn btn-success' to='/PhillipinesSection'>Learn More <i className='fas fa-chevron-right'></i></Link>
+            </Carousel.Caption>
+          </Carousel.Item>
+        </Carousel>
       </section>
       <div className='card mt-4 body'>
         <div className='card-body'>
