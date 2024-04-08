@@ -33,7 +33,7 @@ function Footer() {
         <div className="container">
           <div className="row">
             <div className="col-md-12 text-center">
-              <p className="mb-0 text-dark">&copy; 2024 CultureCompass. All rights reserved.</p>
+              <p style={{ color: '#ffffff' }}>&copy; 2024 CultureCompass. All rights reserved.</p>
             </div>
           </div>
         </div>

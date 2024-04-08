@@ -11,6 +11,7 @@ import VenezuelaSection from './Components/Pages/Dropdown Pages/Venezuela.js';
 import CanadaSection from './Components/Pages/Dropdown Pages/Canada.js';
 import ChinaSection from './Components/Pages/Dropdown Pages/China.js';
 import PhillipinesSection from './Components/Pages/Dropdown Pages/Phillipines.js';
+import FilteredSurvey from './Components/Pages/FilteredSurvey';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './AuthContext.js';
 import Footer from './Components/Include/Footer';
@@ -32,6 +33,8 @@ function App() {
             <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
             <Route path="/surveys" element={<Surveys />} />
             <Route path="/scoreboard" element={<Scoreboard />} />
+            {/* Route for filtered survey page */}
++            <Route path="/surveys/:country/:category/:difficulty" element={<FilteredSurvey />} />
             {/* Protected routes with NavBar */}
             {ProtectedRoutes()}
           </Routes>
