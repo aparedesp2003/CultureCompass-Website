@@ -31,6 +31,7 @@ function App() {
             <Route path="/ChinaSection" element={<ChinaSection />} />
             <Route path="/PhillipinesSection" element={<PhillipinesSection />} />
             <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
+            <Route path="/FeedbackForm" element={<FeedbackForm />} />
             {/* Protected routes with NavBar */}
             {ProtectedRoutes()}
           </Routes>
