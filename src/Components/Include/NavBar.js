@@ -37,6 +37,7 @@ function NavBar() {
             </div>
             <Nav.Link as={Link} to="/surveys" className="custom-nav-link"><strong>Surveys</strong></Nav.Link>
             <Nav.Link as={Link} to="/scoreboard" className="custom-nav-link"><strong>Scoreboard</strong></Nav.Link>
+            <Nav.Link as={Link} to="/FeedbackForm" className="custom-nav-link"><strong>Feedback</strong></Nav.Link>
             {/* Other navigation links */}
             {isLoggedIn ? (
               // Use the handleLogout function on click event of the Logout button
