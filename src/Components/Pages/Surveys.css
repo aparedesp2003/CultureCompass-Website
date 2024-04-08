@@ -1,85 +1,92 @@
 .container {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-  
-  .card {
-    margin-top: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 10px;
-  }
-  
-  .card-body {
-    padding: 20px;    
-  }
-  
-  h2 {
-    color: #333;
-    margin-bottom: 20px;
-  }
-  
-  p {
-    color: #666;
-    line-height: 1.6;
-  }
-  
-  .filter-section {
-    background-color: #f8f9fa;
-    padding: 10px 20px;
-    border-radius: 10px;
-    margin-top: 10px;
-  }
-  
-  .form-group {
-    margin-bottom: 15px;
-  }
-  
-  label {
-    font-weight: bold;
-  }
-  
-  select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  }
-  
-  /* Filter button styles */
-  .filter-button {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    background-color: #50845c;
-    color: #fff;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .filter-button:hover {
-    background-color: #446f4f;
-  }
-  
-  @media (max-width: 768px) {
-    .container {
-      padding: 0 10px;
-    }
-  }
+  max-width: 800px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
 
-  .survey-details {
-    background-color: #ffffff; /* Set background color */
-    border: 1px solid #ccc; /* Add border */
-    border-radius: 5px; /* Add border radius */
-    padding: 20px; /* Add padding */
-    margin-top: 20px; /* Adjust top margin */
+.card {
+  margin-top: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.filter-section {
+  background-color: #f8f9fa;
+  padding: 10px 20px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* Filter button styles */
+.filter-button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #50845c;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filter-button:hover {
+  background-color: #446f4f;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 10px;
   }
+}
+
+.survey-details {
+  background-color: #ffffff;
+  /* Set background color */
+  border: 1px solid #ccc;
+  /* Add border */
+  border-radius: 5px;
+  /* Add border radius */
+  padding: 20px;
+  /* Add padding */
+  margin-top: 20px;
+  /* Adjust top margin */
+}
 
 /* Styling for survey images */
 .country-image {
   width: 800px;
-  height: auto; /* Maintain aspect ratio */
+  height: auto;
+  /* Maintain aspect ratio */
 }
 
 /* Styling for survey titles */
