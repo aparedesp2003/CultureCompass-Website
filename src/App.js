@@ -27,10 +27,13 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/surveys" element={<Surveys />} />
+            <Route path="/scoreboard" element={<Scoreboard />} />
             <Route path="/CanadaSection" element={<CanadaSection />} />
             <Route path="/ChinaSection" element={<ChinaSection />} />
             <Route path="/PhillipinesSection" element={<PhillipinesSection />} />
             <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
+            <Route path="/FeedbackForm" element={<FeedbackForm />} />
             {/* Protected routes with NavBar */}
             {ProtectedRoutes()}
           </Routes>
@@ -56,13 +59,15 @@ function ProtectedRoutes() {
                 <NavBar />
                 <Routes>
                   <Route path="/" element={<Home />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/signup" element={<Signup />} />
                   <Route path="/surveys" element={<Surveys />} />
                   <Route path="/scoreboard" element={<Scoreboard />} />
                   <Route path="/CanadaSection" element={<CanadaSection />} />
                   <Route path="/ChinaSection" element={<ChinaSection />} />
                   <Route path="/PhillipinesSection" element={<PhillipinesSection />} />
                   <Route path="/VenezuelaSection" element={<VenezuelaSection />} />
-                  <Route path="/FeedbackForm" element={<FeedbackForm />} />
+                  <Route path="/Feedback" element={<FeedbackForm />} />
                 </Routes>
                 <Footer />
               </>
