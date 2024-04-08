@@ -21,7 +21,7 @@ h2 {
 }
 
 .custom-nav-link {
-  color: #6edb5e;
+  color: #50845c;
   /* Change text color to green */
   font-size: 1.1rem;
   /* Increase the font size */
@@ -29,9 +29,8 @@ h2 {
 }
 
 .custom-nav-link:hover {
-  color: #546558;
+  color: #446f4f;
   /* Change text color to gray on hover */
-
 }
 
 .brand-icon {
@@ -50,7 +49,6 @@ h2 {
   justify-content: flex-end !important;
   /* Align search bar to the right */
   margin-right: 0px;
-
 }
 
 .search-bar input {
@@ -67,7 +65,7 @@ h2 {
 .search-bar button {
   padding: 8px 12px;
   /* Add padding */
-  background-color: #329c3d;
+  background-color: #50845c;
   /* Add background color */
   color: #fff;
   /* Add text color */
@@ -80,7 +78,7 @@ h2 {
 }
 
 .search-bar button:hover {
-  background-color: #026c31;
+  background-color: #446f4f;
   /* Change background color on hover */
 }
 
@@ -104,7 +102,7 @@ h2 {
 .custom-search-bar button {
   padding: 8px 12px;
   /* Add padding */
-  background-color: #329c3d;
+  background-color: #50845c;
   /* Add background color */
   color: #fff;
   /* Add text color */
@@ -117,7 +115,7 @@ h2 {
 }
 
 .custom-search-bar button:hover {
-  background-color: #026c31;
+  background-color: #446f4f;
   /* Change background color on hover */
 }
 
