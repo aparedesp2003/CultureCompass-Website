@@ -1,5 +1,4 @@
 .container {
-<<<<<<< HEAD
     max-width: 800px;
     margin: 0 auto;
   }
@@ -77,11 +76,10 @@
     padding: 20px; /* Add padding */
     margin-top: 20px; /* Adjust top margin */
     margin-right: 205px;
-=======
-  max-width: 800px;
-  margin: 0 auto;
-  margin-bottom: 20px;
-}
+    max-width: 800px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+  }
 
 .card {
   margin-top: 20px;
@@ -145,7 +143,6 @@ select {
 @media (max-width: 768px) {
   .container {
     padding: 0 10px;
->>>>>>> 978f346d28b3ab6b31df2906b9716a46aaf92d26
   }
 }
 
@@ -198,12 +195,8 @@ select {
 
 .start-button:hover {
   background-color: #446f4f;
-<<<<<<< HEAD
 }
 
 .practice {
   margin-top: 50px;
 }
-=======
-}
->>>>>>> 978f346d28b3ab6b31df2906b9716a46aaf92d26
