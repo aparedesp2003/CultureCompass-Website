@@ -6,6 +6,7 @@
   /* Align at the bottom of the viewport */
   width: 100%;
   /* Take up the full width of the viewport */
+  margin-top: 40px;
 }
 
 .col-md-4 {

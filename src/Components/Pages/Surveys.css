@@ -10,7 +10,8 @@
   }
   
   .card-body {
-    padding: 20px;    
+    padding: 20px; 
+    margin-bottom: 20px;   
   }
   
   h2 {
@@ -74,6 +75,7 @@
     border-radius: 5px; /* Add border radius */
     padding: 20px; /* Add padding */
     margin-top: 20px; /* Adjust top margin */
+    margin-right: 205px;
   }
 
 /* Styling for survey images */
@@ -111,4 +113,8 @@
 
 .start-button:hover {
   background-color: #446f4f;
+}
+
+.practice {
+  margin-top: 50px;
 }

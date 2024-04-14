@@ -15,7 +15,11 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './AuthContext.js';
 import Footer from './Components/Include/Footer';
 import FeedbackForm from './Components/Pages/FeedbackForm.js';
-
+import FilteredSurvey from './Components/Pages/FilteredSurvey'; 
+import CanadaSurvey from './Components/Pages/CanadaSurvey'; 
+import ChinaSurvey from './Components/Pages/ChinaSurvey'; 
+import PhilippinesSurvey from './Components/Pages/PhilippinesSurvey'; 
+import VenezuelaSurvey from './Components/Pages/VenezuelaSurvey'; 
 
 function App() {
   return (
@@ -36,6 +40,11 @@ function App() {
             <Route path="/surveys" element={<Surveys />} />
             <Route path="/scoreboard" element={<Scoreboard />} />
             <Route path="/FeedbackForm" element={<FeedbackForm />} />
+            <Route path="/filtered-surveys/:country/:category/:difficulty" element={<FilteredSurvey />} />
+            <Route path="/surveys/practice/canada" element={<CanadaSurvey />} />
+            <Route path="/surveys/practice/china" element={<ChinaSurvey />} />
+            <Route path="/surveys/practice/philippines" element={<PhilippinesSurvey />} />
+            <Route path="/surveys/practice/venezuela" element={<VenezuelaSurvey />} />
             {/* Protected routes with NavBar */}
             {ProtectedRoutes()}
           </Routes>
