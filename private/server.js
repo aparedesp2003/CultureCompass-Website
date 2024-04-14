@@ -9,7 +9,10 @@ const app = express();
 const port = 3001;
 
 app.use(express.json());
-app.use(cors({ origin: 'http://localhost:3000' }));
+app.use(cors({
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
+}));
 
 mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
     .then(() => console.log('Connected to MongoDB!'))
@@ -92,6 +95,39 @@ app.post('/submit-score', async (req, res) => {
     } catch (error) {
         console.error('Error submitting score:', error);
         res.status(500).send({ message: "Error submitting score" });
+    }
+});
+
+// Get Scores for a Survey
+app.get('/top-scores/:surveyId', async (req, res) => {
+    try {
+        const topScores = await Score.aggregate([
+            { $match: { surveyId: req.params.surveyId } },
+            { $sort: { score: -1 } },
+            { $limit: 10 },
+            {
+                $lookup: {
+                    from: 'users', // the collection name in the database to perform the join with
+                    localField: 'email', // the field from the 'scores' collection
+                    foreignField: 'email', // the field from the 'users' collection to match on
+                    as: 'userData' // the name of the new array field to add to the input documents
+                }
+            },
+            { $unwind: '$userData' }, // if you're sure that every score has a corresponding user, you can use unwind
+            {
+                $project: {
+                    score: 1,
+                    firstName: '$userData.firstName',
+                    lastName: '$userData.lastName',
+                    email: 1
+                }
+            }
+        ]);
+
+        res.json(topScores);
+    } catch (error) {
+        console.error('Error retrieving top scores:', error);
+        res.status(500).send({ message: "Error retrieving top scores" });
     }
 });
 
