@@ -7,7 +7,7 @@ export const AuthProvider = ({ children }) => {
     const [userDetails, setUserDetails] = useState({
         firstName: localStorage.getItem('firstName') || '',
         lastName: localStorage.getItem('lastName') || '',
-        userId: localStorage.getItem('userId') || '' // Add userId to the userDetails state
+        email: localStorage.getItem('email') || '' // Add email to the userDetails state
     });
 
     useEffect(() => {
@@ -15,27 +15,27 @@ export const AuthProvider = ({ children }) => {
         if (loggedIn) {
             const firstName = localStorage.getItem('firstName');
             const lastName = localStorage.getItem('lastName');
-            const userId = localStorage.getItem('userId'); // Retrieve userId from localStorage
-            setUserDetails({ firstName, lastName, userId });
+            const email = localStorage.getItem('email'); // Retrieve email from localStorage
+            setUserDetails({ firstName, lastName, email });
         }
     }, []);
 
-    const login = (firstName, lastName, userId) => {
+    const login = (firstName, lastName, email) => {
         setIsLoggedIn(true);
         localStorage.setItem('loggedIn', 'true');
         localStorage.setItem('firstName', firstName);
         localStorage.setItem('lastName', lastName);
-        localStorage.setItem('userId', userId); // Store userId in localStorage
-        setUserDetails({ firstName, lastName, userId });
+        localStorage.setItem('email', email); // Store userId in localStorage
+        setUserDetails({ firstName, lastName, email });
     };
 
     const logout = () => {
         setIsLoggedIn(false);
-        setUserDetails({ firstName: '', lastName: '', userId: '' });
+        setUserDetails({ firstName: '', lastName: '', email: '' });
         localStorage.removeItem('loggedIn');
         localStorage.removeItem('firstName');
         localStorage.removeItem('lastName');
-        localStorage.removeItem('userId'); // Remove userId from localStorage
+        localStorage.removeItem('email'); // Remove userId from localStorage
     };
 
     return (

@@ -27,37 +27,37 @@ function ChinaSurvey() {
     setCurrentQuestion(prevQuestion => prevQuestion - 1);
   };
 
-  // Function to handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
-
-    if (!userDetails.firstName || !userDetails.lastName) {
-      alert("You need to be logged in to submit scores.");
-      return;
-    }
-
     const finalScore = calculateScore(answers);
     setSubmitted(true);
 
-    // Submit score to the server
+    // Ensure that the user is logged in before allowing score submission
+    if (!userDetails.email) {
+      alert("You must be logged in to submit scores.");
+      return;
+    }
+
     try {
       const response = await fetch('http://localhost:3001/submit-score', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          firstName: userDetails.firstName,
-          lastName: userDetails.lastName,
+          email: userDetails.email, // Use email for score submission
           score: finalScore,
-          surveyId: 'ChinaSurvey' // Make sure to have a unique ID for each survey
-        })
+          surveyId: 'ChinaSurvey',
+        }),
       });
 
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message || 'Failed to submit score');
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to submit score');
+      }
+
       alert('Score submitted successfully!');
     } catch (error) {
       console.error('Score submission error:', error);
-      alert('Failed to submit score.');
+      alert(error.message);
     }
   };
   const calculateScore = (answers) => {

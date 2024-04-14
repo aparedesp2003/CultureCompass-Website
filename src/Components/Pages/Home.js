@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom';
 import './Content.css';
 
 function Home() {
-  const { isLoggedIn, userName } = useAuth(); // Use the context to access isLoggedIn and userName
+  const { isLoggedIn, userDetails } = useAuth(); // Use the context to access isLoggedIn and userName
 
   return (
     <div className='container'>
@@ -21,9 +21,9 @@ function Home() {
           <p>Embark on a journey of cultural discovery, understanding, and connection. Explore surveys, view scoreboards,
             and engage with a community that celebrates the diversity of cultures around the world.
             Let's navigate the rich tapestry of human culture together.</p>
-          {/* Use isLoggedIn and userName from AuthContext */}
+          {/* Use isLoggedIn and userDetails to access the user's first and last name */}
           {isLoggedIn ? (
-            <p>Welcome back, {userName}!</p>
+            <p>Welcome back, {`${userDetails.firstName}`}!</p> // Updated to use userDetails
           ) : (
             <p>Please log in or sign up using the navigation bar above.</p>
           )}

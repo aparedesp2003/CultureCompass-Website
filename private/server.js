@@ -9,7 +9,10 @@ const app = express();
 const port = 3001;
 
 app.use(express.json());
-app.use(cors({ origin: 'http://localhost:3000' }));
+app.use(cors({
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PUT', 'DELETE']
+}));
 
 mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
     .then(() => console.log('Connected to MongoDB!'))
@@ -26,9 +29,9 @@ const userSchema = new mongoose.Schema({
 const User = mongoose.model('User', userSchema);
 
 const scoreSchema = new mongoose.Schema({
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-    surveyId: String,
-    score: Number
+    email: { type: String, required: true },
+    surveyId: { type: String, required: true },
+    score: { type: Number, required: true }
 });
 
 const Score = mongoose.model('Score', scoreSchema);
@@ -60,7 +63,8 @@ app.post('/login', async (req, res) => {
             res.json({
                 message: "Logged in successfully!",
                 firstName: user.firstName,
-                userId: user._id.toString() // Send the user ID to the client
+                lastName: user.lastName,
+                email: user.email  // Make sure to send the email to the frontend
             });
         } else {
             res.status(401).json({ message: "Invalid email or password" });
@@ -73,9 +77,16 @@ app.post('/login', async (req, res) => {
 
 // Submit Score Route
 app.post('/submit-score', async (req, res) => {
+    console.log("Received score submission for email:", req.body.email);  // Log the email being submitted
     try {
+        const user = await User.findOne({ email: req.body.email });
+        if (!user) {
+            console.error('User not found with email:', req.body.email);
+            return res.status(404).send({ message: "User not found" });
+        }
+
         const score = new Score({
-            userId: req.body.userId,
+            email: req.body.email,
             surveyId: req.body.surveyId,
             score: req.body.score
         });
@@ -84,6 +95,39 @@ app.post('/submit-score', async (req, res) => {
     } catch (error) {
         console.error('Error submitting score:', error);
         res.status(500).send({ message: "Error submitting score" });
+    }
+});
+
+// Get Scores for a Survey
+app.get('/top-scores/:surveyId', async (req, res) => {
+    try {
+        const topScores = await Score.aggregate([
+            { $match: { surveyId: req.params.surveyId } },
+            { $sort: { score: -1 } },
+            { $limit: 10 },
+            {
+                $lookup: {
+                    from: 'users', // the collection name in the database to perform the join with
+                    localField: 'email', // the field from the 'scores' collection
+                    foreignField: 'email', // the field from the 'users' collection to match on
+                    as: 'userData' // the name of the new array field to add to the input documents
+                }
+            },
+            { $unwind: '$userData' }, // if you're sure that every score has a corresponding user, you can use unwind
+            {
+                $project: {
+                    score: 1,
+                    firstName: '$userData.firstName',
+                    lastName: '$userData.lastName',
+                    email: 1
+                }
+            }
+        ]);
+
+        res.json(topScores);
+    } catch (error) {
+        console.error('Error retrieving top scores:', error);
+        res.status(500).send({ message: "Error retrieving top scores" });
     }
 });
 
