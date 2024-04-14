@@ -20,6 +20,34 @@ function NavBar() {
     navigate('/'); // Redirect the user to the homepage or login page
   };
 
+  const handleSearch = (query) => {
+    const options = query.split(',').map((option) => option.trim().toLowerCase());
+    const validOptions = [
+      'canada',
+      'china',
+      'philippines',
+      'venezuela',
+      'food',
+      'festivals',
+      'language',
+      'traditions',
+      'touristic places',
+      'beginner',
+      'intermediate',
+      'advanced',
+      'all levels',
+    ];
+
+    const isValidQuery = options.every((option) => validOptions.includes(option));
+
+    if (isValidQuery) {
+      const filterUrl = `/filtered-surveys/${query}`;
+      navigate(filterUrl);
+    } else {
+      alert('Invalid search query. Please enter valid options.');
+    }
+  };
+
   return (
     // Navbar Functions are here!!!
     <Navbar expand="lg" className="bg-light-green custom-navbar">
@@ -50,7 +78,7 @@ function NavBar() {
             )}
           </Nav>
           <div className='searchBar'>
-            <SearchBar className="custom-search-bar" />
+            <SearchBar className="custom-search-bar" handleSearch={handleSearch} />
           </div>
         </Navbar.Collapse>
       </Container>

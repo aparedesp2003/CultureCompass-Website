@@ -1,0 +1,35 @@
+  .surveycard {
+    margin-top: 10px;
+    border-radius: 20px;
+    padding: 10px;
+  }
+  
+  .surveybuttons {
+    background-color: #50845c;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin: 10px;
+  }
+  
+  .surveybuttons:hover {
+    background-color: #446f4f;
+  }
+  
+  .surveyform {
+    margin-bottom: 20px;
+  }
+
+  .surveyformcontrol{
+    margin-top: 20px;
+  }
+  
+  label {
+    font-weight: bold;
+  }
+  
+  .surveyanswers {
+    margin-bottom: 40px;
+  }

@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-//import { useAuth } from '../../AuthContext'; // Make sure the import path is correct
-//import { Link } from 'react-router-dom'; // Import Link for navigation
 import './Content.css';
 import './Surveys.css';
-import FoodCanada from '../Images/FoodCanada.jpg';
-import FoodChina from '../Images/FoodChina.jpg'
-import FoodPhilippines from '../Images/FoodPhilippines.jpg';
-import FoodVenezuela from '../Images/FoodVenezuela.jpg';
+import PracticeCanada from '../Images/PracticeCanada.jpg';
+import PracticeChina from '../Images/PracticeChina.jpg'
+import PracticePhilippines from '../Images/PracticePhilippines.jpg';
+import PracticeVenezuela from '../Images/PracticeVenezuela.jpg';
 
 function Surveys() {
   // State variables to manage selected filter options
@@ -17,17 +15,17 @@ function Surveys() {
   // Function to handle filter button click
   const handleFilterClick = () => {
     // Construct the filter URL based on selected options
-    const filterUrl = `/surveys/${selectedCountry}/${selectedCategory}/${selectedDifficulty}`;
+    const filterUrl = `/filtered-surveys/${selectedCountry}/${selectedCategory}/${selectedDifficulty}`;
     
     // Redirect to the filtered surveys page
     window.location.href = filterUrl;
   };
 
-    // Function to handle starting the survey
-    const handleStartSurvey = () => {
-      // Redirect to the survey page
-      window.location.href = '/survey/food/canada/beginner'; // Assuming '/survey/food/canada/beginner' is the URL for the survey
-    };
+  // Function to handle starting the survey
+  const handleStartSurvey = (country) => {
+    // Redirect to the survey page without filtering options
+    window.location.href = `/surveys/practice/${country.toLowerCase()}`;
+  };
 
   return (
     <div className='container'>
@@ -94,16 +92,19 @@ function Surveys() {
                 </button>
               </div>
 
+              {/* Header for Practice Surveys */}
+              <h3 className="practice">Practice Surveys</h3>              
+
               {/* Canada Survey details */}
               <div className="survey-details mt-4">
                 {/* Image of the country */}
-                <img src={FoodCanada} alt="Canada" className="country-image" />
+                <img src={PracticeCanada} alt="Canada" className="country-image" />
                 {/* Survey title */}
-                <h3 className="survey-title">Food in Canada</h3>
+                <h3 className="survey-title">Canada</h3>
                 {/* Filtering information */}
-                <p className="filtering-info">Canada, Food, Beginner</p>
+                <p className="filtering-info">Test your knowledge!</p>
                 {/* Start button */}
-                <button className="start-button" onClick={handleStartSurvey}>
+                <button className="start-button" onClick={() => handleStartSurvey('Canada')}>
                   Start
                 </button>
               </div>
@@ -111,13 +112,13 @@ function Surveys() {
               {/* China Survey details */}
               <div className="survey-details mt-4">
                 {/* Image of the country */}
-                <img src={FoodChina} alt="China" className="country-image" />
+                <img src={PracticeChina} alt="China" className="country-image" />
                 {/* Survey title */}
-                <h3 className="survey-title">Food in China</h3>
+                <h3 className="survey-title">China</h3>
                 {/* Filtering information */}
-                <p className="filtering-info">China, Food, Beginner</p>
+                <p className="filtering-info">Wanna know how good you are?</p>
                 {/* Start button */}
-                <button className="start-button" onClick={handleStartSurvey}>
+                <button className="start-button" onClick={() => handleStartSurvey('China')}>
                   Start
                 </button>
               </div>
@@ -125,13 +126,13 @@ function Surveys() {
               {/* Philippines Survey details */}
               <div className="survey-details mt-4">
                 {/* Image of the country */}
-                <img src={FoodPhilippines} alt="Philippines" className="country-image" />
+                <img src={PracticePhilippines} alt="Philippines" className="country-image" />
                 {/* Survey title */}
-                <h3 className="survey-title">Food in Philippines</h3>
+                <h3 className="survey-title">Philippines</h3>
                 {/* Filtering information */}
-                <p className="filtering-info">Philippines, Food, Beginner</p>
+                <p className="filtering-info">How much do you know?</p>
                 {/* Start button */}
-                <button className="start-button" onClick={handleStartSurvey}>
+                <button className="start-button" onClick={() => handleStartSurvey('Philippines')}>
                   Start
                 </button>
               </div>
@@ -139,13 +140,13 @@ function Surveys() {
               {/* Venezuela Survey details */}
               <div className="survey-details mt-4">
                 {/* Image of the country */}
-                <img src={FoodVenezuela} alt="Venezuela" className="country-image" />
+                <img src={PracticeVenezuela} alt="Venezuela" className="country-image" />
                 {/* Survey title */}
-                <h3 className="survey-title">Food in Venezuela</h3>
+                <h3 className="survey-title">Venezuela</h3>
                 {/* Filtering information */}
-                <p className="filtering-info">Venezuela, Food, Beginner</p>
+                <p className="filtering-info">Unlock your cultural insight!</p>
                 {/* Start button */}
-                <button className="start-button" onClick={handleStartSurvey}>
+                <button className="start-button" onClick={() => handleStartSurvey('Venezuela')}>
                   Start
                 </button>
               </div>
