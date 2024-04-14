@@ -1,7 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import Table from 'react-bootstrap/Table';
-import Button from 'react-bootstrap/Button';
-import Dropdown from 'react-bootstrap/Dropdown';
+import React, { } from 'react';
 function Scoreboard() {
 
   return (

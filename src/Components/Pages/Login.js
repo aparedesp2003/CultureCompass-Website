@@ -18,16 +18,18 @@ function Login() {
             const response = await fetch('http://localhost:3001/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password, rememberMe })
+                body: JSON.stringify({ email, password })
             });
 
             if (response.ok) {
                 const data = await response.json();
                 if (rememberMe) {
                     localStorage.setItem('loggedIn', 'true');
-                    localStorage.setItem('firstName', data.firstName); // Assuming the server response includes the firstName
-                    // Update the global state with the user's name
-                    login(data.firstName);
+                    localStorage.setItem('firstName', data.firstName);
+                    localStorage.setItem('lastName', data.lastName);
+                    localStorage.setItem('email', data.email);  // Store email in localStorage
+                    // Update the global state with the user's name and email
+                    login(data.firstName, data.lastName, data.email);
                 }
 
                 alert('Logged in successfully!');
@@ -41,6 +43,7 @@ function Login() {
             setErrorMessage('Failed to log in');
         }
     };
+
     return (
         <div className='login-page template d-flex justify-content-center align-items-center vh-100 bg-secondary'>
             <div className='form_container p-5 rounded bg-white'>

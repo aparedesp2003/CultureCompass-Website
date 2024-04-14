@@ -34,7 +34,7 @@ function CanadaSurvey() {
     setSubmitted(true);
 
     // Ensure that the user is logged in before allowing score submission
-    if (!userDetails.firstName || !userDetails.lastName) {
+    if (!userDetails.email) {
       alert("You must be logged in to submit scores.");
       return;
     }
@@ -44,8 +44,7 @@ function CanadaSurvey() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          firstName: userDetails.firstName,
-          lastName: userDetails.lastName,
+          email: userDetails.email, // Use email for score submission
           score: finalScore,
           surveyId: 'CanadaSurvey',
         }),

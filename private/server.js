@@ -26,9 +26,9 @@ const userSchema = new mongoose.Schema({
 const User = mongoose.model('User', userSchema);
 
 const scoreSchema = new mongoose.Schema({
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-    surveyId: String,
-    score: Number
+    email: { type: String, required: true },
+    surveyId: { type: String, required: true },
+    score: { type: Number, required: true }
 });
 
 const Score = mongoose.model('Score', scoreSchema);
@@ -60,7 +60,8 @@ app.post('/login', async (req, res) => {
             res.json({
                 message: "Logged in successfully!",
                 firstName: user.firstName,
-                userId: user._id.toString() // Send the user ID to the client
+                lastName: user.lastName,
+                email: user.email  // Make sure to send the email to the frontend
             });
         } else {
             res.status(401).json({ message: "Invalid email or password" });
@@ -73,9 +74,16 @@ app.post('/login', async (req, res) => {
 
 // Submit Score Route
 app.post('/submit-score', async (req, res) => {
+    console.log("Received score submission for email:", req.body.email);  // Log the email being submitted
     try {
+        const user = await User.findOne({ email: req.body.email });
+        if (!user) {
+            console.error('User not found with email:', req.body.email);
+            return res.status(404).send({ message: "User not found" });
+        }
+
         const score = new Score({
-            userId: req.body.userId,
+            email: req.body.email,
             surveyId: req.body.surveyId,
             score: req.body.score
         });
