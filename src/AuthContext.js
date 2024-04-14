@@ -3,37 +3,43 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    // Initialize isLoggedIn based on localStorage
     const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem('loggedIn') === 'true');
-    // Add state for storing user's firstName
-    const [userName, setUserName] = useState(localStorage.getItem('firstName') || '');
+    const [userDetails, setUserDetails] = useState({
+        firstName: localStorage.getItem('firstName') || '',
+        lastName: localStorage.getItem('lastName') || '',
+        userId: localStorage.getItem('userId') || '' // Add userId to the userDetails state
+    });
 
     useEffect(() => {
-        // Check if user is logged in and update state accordingly
         const loggedIn = localStorage.getItem('loggedIn') === 'true';
-        const storedName = localStorage.getItem('firstName');
-        setIsLoggedIn(loggedIn);
-        if (loggedIn && storedName) {
-            setUserName(storedName);
+        if (loggedIn) {
+            const firstName = localStorage.getItem('firstName');
+            const lastName = localStorage.getItem('lastName');
+            const userId = localStorage.getItem('userId'); // Retrieve userId from localStorage
+            setUserDetails({ firstName, lastName, userId });
         }
     }, []);
 
-    const login = (firstName) => {
+    const login = (firstName, lastName, userId) => {
         setIsLoggedIn(true);
         localStorage.setItem('loggedIn', 'true');
-        setUserName(firstName); // Update state
         localStorage.setItem('firstName', firstName);
+        localStorage.setItem('lastName', lastName);
+        localStorage.setItem('userId', userId); // Store userId in localStorage
+        setUserDetails({ firstName, lastName, userId });
     };
 
     const logout = () => {
         setIsLoggedIn(false);
-        setUserName('');
+        setUserDetails({ firstName: '', lastName: '', userId: '' });
         localStorage.removeItem('loggedIn');
         localStorage.removeItem('firstName');
+        localStorage.removeItem('lastName');
+        localStorage.removeItem('userId'); // Remove userId from localStorage
     };
 
     return (
-        <AuthContext.Provider value={{ isLoggedIn, login, logout, userName }}>
+        <AuthContext.Provider value={{ isLoggedIn, userDetails, login, logout }}>
             {children}
         </AuthContext.Provider>
     );

@@ -6,19 +6,15 @@ const cors = require('cors');
 require('dotenv').config({ path: path.resolve(__dirname, './mongodb.env') });
 
 const app = express();
-const port = 3001; // Ensure this port does not conflict with your React app
+const port = 3001;
 
-app.use(express.json()); // Middleware to parse JSON bodies
-app.use(cors({
-    origin: 'http://localhost:3000'
-}));
+app.use(express.json());
+app.use(cors({ origin: 'http://localhost:3000' }));
 
-// MongoDB connection with Mongoose
-mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 })
+mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
     .then(() => console.log('Connected to MongoDB!'))
     .catch(err => console.error(err));
 
-// User Schema and Model
 const userSchema = new mongoose.Schema({
     firstName: String,
     lastName: String,
@@ -29,13 +25,18 @@ const userSchema = new mongoose.Schema({
 
 const User = mongoose.model('User', userSchema);
 
+const scoreSchema = new mongoose.Schema({
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    surveyId: String,
+    score: Number
+});
+
+const Score = mongoose.model('Score', scoreSchema);
+
 // Registration Route
 app.post('/signup', async (req, res) => {
     try {
-        // Hash password
         const hashedPassword = await bcrypt.hash(req.body.password, 10);
-
-        // Create and save the user
         const user = new User({
             firstName: req.body.firstName,
             lastName: req.body.lastName,
@@ -43,7 +44,6 @@ app.post('/signup', async (req, res) => {
             password: hashedPassword,
             userType: req.body.userType
         });
-
         await user.save();
         res.status(201).send({ message: "User registered successfully!" });
     } catch (error) {
@@ -57,10 +57,10 @@ app.post('/login', async (req, res) => {
     try {
         const user = await User.findOne({ email: req.body.email });
         if (user && await bcrypt.compare(req.body.password, user.password)) {
-            // Make sure to send back the firstName in the response
             res.json({
                 message: "Logged in successfully!",
-                firstName: user.firstName
+                firstName: user.firstName,
+                userId: user._id.toString() // Send the user ID to the client
             });
         } else {
             res.status(401).json({ message: "Invalid email or password" });
@@ -71,8 +71,24 @@ app.post('/login', async (req, res) => {
     }
 });
 
+// Submit Score Route
+app.post('/submit-score', async (req, res) => {
+    try {
+        const score = new Score({
+            userId: req.body.userId,
+            surveyId: req.body.surveyId,
+            score: req.body.score
+        });
+        await score.save();
+        res.status(201).send({ message: "Score submitted successfully!" });
+    } catch (error) {
+        console.error('Error submitting score:', error);
+        res.status(500).send({ message: "Error submitting score" });
+    }
+});
+
 app.get('/', (req, res) => {
-    res.send('Hello World!');
+    res.send('Server is running!');
 });
 
 app.listen(port, () => {

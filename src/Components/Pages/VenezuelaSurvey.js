@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useAuth } from '../../AuthContext';
 import './PracticeSurveys.css';
 
 function VenezuelaSurvey() {
@@ -19,6 +20,7 @@ function VenezuelaSurvey() {
   });
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [submitted, setSubmitted] = useState(false); // State to track form submission
+  const { userDetails } = useAuth(); // Extract the necessary user details using the useAuth hook
 
   // Function to handle input change for each question
   const handleInputChange = (event) => {
@@ -39,85 +41,123 @@ function VenezuelaSurvey() {
     setCurrentQuestion(prevQuestion => prevQuestion - 1);
   };
 
-  // Function to handle form submission
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // Here you can implement the logic to check answers
-    console.log(answers);
-    setSubmitted(true); // Set form submission state to true
+
+    if (!userDetails.firstName || !userDetails.lastName) {
+      alert("You need to be logged in to submit scores.");
+      return;
+    }
+
+    const finalScore = calculateScore(answers);
+    setSubmitted(true);
+
+    // Submit score to the server
+    try {
+      const response = await fetch('http://localhost:3001/submit-score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: userDetails.firstName,
+          lastName: userDetails.lastName,
+          score: finalScore,
+          surveyId: 'VenezuelaSurvey'
+        })
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to submit score');
+      }
+
+      alert('Score submitted successfully!');
+    } catch (error) {
+      console.error('Score submission error:', error);
+      alert(error.message || 'Failed to submit score.');
+    }
+  };
+
+  const calculateScore = (answers) => {
+    let score = 0;
+    questions.forEach(question => {
+      if (answers[question.id] === question.correctAnswer) {
+        score += 10;  // Assuming each correct answer gives 10 points
+      }
+    });
+    return score;
   };
 
   // Questions data for Venezuela
   const questions = [
-    { 
-      id: 'capital', 
-      label: 'What\'s the capital of Venezuela?', 
+    {
+      id: 'capital',
+      label: 'What\'s the capital of Venezuela?',
       correctAnswer: 'Caracas',
       options: ['Caracas', 'Maracaibo', 'Valencia', 'Barquisimeto', 'Maracay']
     },
-    { 
-      id: 'totalArea', 
-      label: 'What is the total area of Venezuela?', 
+    {
+      id: 'totalArea',
+      label: 'What is the total area of Venezuela?',
       correctAnswer: '916,445 SquareKM',
       options: ['850,000 SquareKM', '900,000 SquareKM', '916,445 SquareKM', '950,000 SquareKM', '1,000,000 SquareKM']
     },
-    { 
-      id: 'statesCount', 
-      label: 'How many states does Venezuela have?', 
+    {
+      id: 'statesCount',
+      label: 'How many states does Venezuela have?',
       correctAnswer: '23 states',
       options: ['20 states', '21 states', '22 states', '23 states', '24 states']
     },
-    { 
-      id: 'population', 
-      label: 'What is the population of Venezuela?', 
+    {
+      id: 'population',
+      label: 'What is the population of Venezuela?',
       correctAnswer: 'Around 30 million',
       options: ['Around 20 million', 'Around 25 million', 'Around 30 million', 'Around 35 million', 'Around 40 million']
     },
-    { 
-      id: 'officialCurrency', 
-      label: 'What is the official currency of the country?', 
+    {
+      id: 'officialCurrency',
+      label: 'What is the official currency of the country?',
       correctAnswer: 'Bolivar Fuerte',
       options: ['Bolivar Fuerte', 'Venezuelan Dollar', 'Peso', 'Bolivar', 'Euro']
     },
-    { 
-      id: 'largestCity', 
-      label: 'What is the largest city?', 
+    {
+      id: 'largestCity',
+      label: 'What is the largest city?',
       correctAnswer: 'Caracas',
       options: ['Caracas', 'Maracaibo', 'Valencia', 'Barquisimeto', 'Maracay']
     },
-    { 
-      id: 'continent', 
-      label: 'In which continent is Venezuela located?', 
+    {
+      id: 'continent',
+      label: 'In which continent is Venezuela located?',
       correctAnswer: 'South America',
       options: ['North America', 'South America', 'Europe', 'Asia', 'Africa']
     },
-    { 
-      id: 'flagStars', 
-      label: 'How many stars does the flag of Venezuela have?', 
+    {
+      id: 'flagStars',
+      label: 'How many stars does the flag of Venezuela have?',
       correctAnswer: '8 stars',
       options: ['6 stars', '7 stars', '8 stars', '9 stars', '10 stars']
     },
-    { 
-      id: 'nationalAnthem', 
-      label: 'What is the name of the national anthem?', 
+    {
+      id: 'nationalAnthem',
+      label: 'What is the name of the national anthem?',
       correctAnswer: 'Gloria al bravo pueblo',
       options: ['Himno Nacional de Venezuela', 'Gloria al bravo pueblo', 'Patria querida', 'Himno a Bolívar', 'Himno a la Bandera']
     },
-    { 
-      id: 'naturalSymbols', 
-      label: 'What are the three natural symbols of the country?', 
+    {
+      id: 'naturalSymbols',
+      label: 'What are the three natural symbols of the country?',
       correctAnswer: 'Turpial, Araguaney and Orchidea',
       options: ['Turpial, Orchidea, Araña', 'Araguaney, Orchidea, Turpial', 'Orchidea, Turpial, Araguaney', 'Araguaney, Turpial, Orquidea', 'Turpial, Araguaney, Orchidea']
     },
-    { 
-      id: 'nationalSport', 
-      label: 'What is the national sport?', 
+    {
+      id: 'nationalSport',
+      label: 'What is the national sport?',
       correctAnswer: 'Baseball',
       options: ['Football', 'Basketball', 'Baseball', 'Volleyball', 'Tennis']
     },
-    { 
-      id: 'borderCountries', 
-      label: 'How many countries does Venezuela share borders with, and which are those countries?', 
+    {
+      id: 'borderCountries',
+      label: 'How many countries does Venezuela share borders with, and which are those countries?',
       correctAnswer: 'Colombia, Brazil and Guyana',
       options: ['2 countries: Colombia and Brazil', '3 countries: Colombia, Brazil, and Guyana', '4 countries: Colombia, Brazil, Guyana, and Trinidad and Tobago', '2 countries: Colombia and Guyana', '3 countries: Colombia, Guyana, and Trinidad and Tobago']
     }
@@ -140,11 +180,11 @@ function VenezuelaSurvey() {
               <div>
                 <div className="surveyform">
                   <label htmlFor={questions[currentQuestion].id}>{questions[currentQuestion].label}</label>
-                  <select 
-                    className="surveyformcontrol" 
-                    id={questions[currentQuestion].id} 
-                    name={questions[currentQuestion].id} 
-                    value={answers[questions[currentQuestion].id]} 
+                  <select
+                    className="surveyformcontrol"
+                    id={questions[currentQuestion].id}
+                    name={questions[currentQuestion].id}
+                    value={answers[questions[currentQuestion].id]}
                     onChange={handleInputChange}
                   >
                     <option value="">Select an option</option>
@@ -152,7 +192,7 @@ function VenezuelaSurvey() {
                       <option key={index} value={option}>{option}</option>
                     ))}
                   </select>
-                </div>  
+                </div>
                 {/* Hide buttons after form submission */}
                 {!submitted && (
                   <div>
