@@ -6,7 +6,7 @@ const cors = require('cors');
 require('dotenv').config({ path: path.resolve(__dirname, './mongodb.env') });
 
 const app = express();
-const port = 3001; // Use the port from the environment variables if available, otherwise use 3001
+const port = process.env.PORT || 3001; // Use the port from the environment variables if available, otherwise use 3001
 
 app.use(express.json());
 app.use(cors({
