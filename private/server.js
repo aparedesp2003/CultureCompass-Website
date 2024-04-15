@@ -133,14 +133,14 @@ app.get('/top-scores/:surveyId', async (req, res) => {
 
 
 
-// Serve static assets if in production
-if (process.env.NODE_ENV === 'production') {
+// Serve static assets if in production or running locally for production build testing
+if (process.env.NODE_ENV === 'production') { // `|| true` part is just for local testing
     // Set static folder
-    app.use(express.static(path.join(__dirname, '..', 'build')));
+    app.use(express.static(path.join(__dirname, '..', 'build'))); // Go up one directory
 
     // Handle React routing, return all requests to React app
-    app.get('/*', function (req, res) {
-        res.sendFile(path.join(__dirname, '..', 'build', 'index.html'));
+    app.get('*', function (req, res) {
+        res.sendFile(path.join(__dirname, '..', 'build', 'index.html')); // Go up one directory
     });
 }
 
