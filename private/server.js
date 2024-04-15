@@ -131,9 +131,7 @@ app.get('/top-scores/:surveyId', async (req, res) => {
     }
 });
 
-app.get('/', (req, res) => {
-    res.send('Server is running!');
-});
+
 
 // Serve static assets if in production
 if (process.env.NODE_ENV === 'production') {
@@ -141,10 +139,14 @@ if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, '..', 'build')));
 
     // Handle React routing, return all requests to React app
-    app.get('*', function (req, res) {
+    app.get('/*', function (req, res) {
         res.sendFile(path.join(__dirname, '..', 'build', 'index.html'));
     });
 }
+
+app.get('/', (req, res) => {
+    res.send('Server is running!');
+});
 
 app.listen(port, () => {
     console.log(`Server listening at http://localhost:${port}`);
