@@ -20,14 +20,12 @@
     "concurrently": "^8.2.2"
   },
   "scripts": {
+    "start": "node private/server.js",
     "build": "react-scripts build",
-    "serve:frontend": "serve -s build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
     "start:backend": "node private/server.js",
     "start:frontend": "react-scripts start",
-    "start:both": "concurrently \"npm run start:backend\" \"npm run serve:frontend\"",
-    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\""
+    "heroku-postbuild": "npm run build" 
   },
   "eslintConfig": {
     "extends": [

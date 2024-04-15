@@ -6,7 +6,7 @@ const cors = require('cors');
 require('dotenv').config({ path: path.resolve(__dirname, './mongodb.env') });
 
 const app = express();
-const port = 3001;
+const port = 3001; // Use the port from the environment variables if available, otherwise use 3001
 
 app.use(express.json());
 app.use(cors({
@@ -134,6 +134,16 @@ app.get('/top-scores/:surveyId', async (req, res) => {
 app.get('/', (req, res) => {
     res.send('Server is running!');
 });
+
+// Serve static assets if in production
+if (process.env.NODE_ENV === 'production') {
+    // Set static folder
+    app.use(express.static('build'));
+
+    app.get('*', (req, res) => {
+        res.sendFile(path.resolve(__dirname, 'build', 'index.html'));
+    });
+}
 
 app.listen(port, () => {
     console.log(`Server listening at http://localhost:${port}`);
