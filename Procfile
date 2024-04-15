@@ -1,1 +1,1 @@
-web: node private/server.js
+web: npm start
