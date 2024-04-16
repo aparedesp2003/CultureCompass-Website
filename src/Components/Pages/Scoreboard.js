@@ -8,10 +8,10 @@ import bronzeMedal from '../Images/BronzeMedal.png';
 function Scoreboard() {
   const [scores, setScores] = useState([]);
   const [selectedSurvey, setSelectedSurvey] = useState('CanadaSurvey');
-
+  const apiUrl = process.env.REACT_APP_API_BASE_URL;
   useEffect(() => {
     const fetchScores = async () => {
-      const response = await fetch(`http://localhost:3001/top-scores/${selectedSurvey}`);
+      const response = await fetch(`${apiUrl}/top-scores/${selectedSurvey}`);
       if (response.ok) {
         const data = await response.json();
         setScores(data);
@@ -21,7 +21,7 @@ function Scoreboard() {
     };
 
     fetchScores();
-  }, [selectedSurvey]);
+  }, [apiUrl, selectedSurvey]);
 
   const handleSelectChange = (e) => {
     setSelectedSurvey(e.target.value);

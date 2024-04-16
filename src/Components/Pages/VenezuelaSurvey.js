@@ -21,6 +21,8 @@ function VenezuelaSurvey() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [submitted, setSubmitted] = useState(false); // State to track form submission
   const { userDetails } = useAuth(); // Extract the necessary user details using the useAuth hook
+  const apiUrl = process.env.REACT_APP_API_BASE_URL;
+
 
   // Function to handle input change for each question
   const handleInputChange = (event) => {
@@ -53,7 +55,7 @@ function VenezuelaSurvey() {
     }
 
     try {
-      const response = await fetch('http://localhost:3001/submit-score', {
+      const response = await fetch(`${apiUrl}/submit-score`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

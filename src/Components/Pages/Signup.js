@@ -24,6 +24,8 @@ function SignUp() {
         { id: 6, test: (password, confirmPassword) => password === confirmPassword && password.length > 0, message: "Passwords must match" }
     ];
     const [validation, setValidation] = useState(passwordRequirements.map(req => ({ ...req, isValid: false })));
+    const apiUrl = process.env.REACT_APP_API_BASE_URL;
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -38,7 +40,7 @@ function SignUp() {
         };
 
         try {
-            const response = await fetch('http://localhost:3001/signup', {
+            const response = await fetch(`${apiUrl}/signup`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(userData)

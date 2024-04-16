@@ -7,6 +7,8 @@ function ChinaSurvey() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const { userDetails } = useAuth(); // Use userDetails from AuthContext
+  const apiUrl = process.env.REACT_APP_API_BASE_URL;
+
 
   // Function to handle input change for each question
   const handleInputChange = (event) => {
@@ -39,7 +41,7 @@ function ChinaSurvey() {
     }
 
     try {
-      const response = await fetch('http://localhost:3001/submit-score', {
+      const response = await fetch(`${apiUrl}/submit-score`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
