@@ -1,3 +1,9 @@
+## Deployment is now available!!!
+
+Follow this link to see our deployed app!
+
+https://comp231-001-team5-w24.onrender.com
+
 ## Available Scripts
 
 In the project directory, you can run:
