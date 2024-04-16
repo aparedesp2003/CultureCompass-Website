@@ -11,7 +11,7 @@ function Scoreboard() {
   const apiUrl = process.env.REACT_APP_API_BASE_URL;
   useEffect(() => {
     const fetchScores = async () => {
-      const response = await fetch(`http://localhost:3001/top-scores/${selectedSurvey}`);
+      const response = await fetch(`${apiUrl}/top-scores/${selectedSurvey}`);
       if (response.ok) {
         const data = await response.json();
         setScores(data);

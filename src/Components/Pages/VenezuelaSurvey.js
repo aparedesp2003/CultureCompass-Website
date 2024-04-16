@@ -55,7 +55,7 @@ function VenezuelaSurvey() {
     }
 
     try {
-      const response = await fetch(`http://localhost:3001/submit-score`, {
+      const response = await fetch(`${apiUrl}/submit-score`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
