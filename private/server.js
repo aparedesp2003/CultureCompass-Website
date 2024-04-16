@@ -131,7 +131,7 @@ app.get('/top-scores/:surveyId', async (req, res) => {
 
 
 // Serve static assets if in production or running locally for production build testing
-if (process.env.NODE_ENV === 'production' || true) { // `|| true` part is just for local testing
+if (process.env.NODE_ENV === 'production') { // `|| true` part is just for local testing
     // Set static folder
     app.use(express.static(path.join(__dirname, '..', 'build'))); // Go up one directory
 
