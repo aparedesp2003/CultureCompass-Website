@@ -1,83 +1,61 @@
-## Deployment is now available!!!
+🌍 CultureCompass
 
-Follow this link to see our deployed app!
+## 📌 Project Overview
 
-https://comp231-001-team5-w24.onrender.com
+CultureCompass is a multicultural learning web application designed to help users explore and learn about different cultures around the world. The platform provides information about countries such as Canada, China, Philippines, and Venezuela, including traditions, food, language, geography, and cultural facts.
 
-## Available Scripts
+The website also includes interactive quizzes that allow users to test their knowledge and reinforce what they have learned in a fun and engaging way.
 
-In the project directory, you can run:
+This project was developed as a collaborative full-stack academic project, where each team member contributed to different parts of the application, including front-end, back-end, database integration, testing, and deployment.
 
-### `npm install`
+## 🚀 Live Demo
 
-Installs all dependencies required to run the app.
-Make sure to run this command in the root and in the "private" directory.
+🔗 https://culturecompass-tau.vercel.app/
 
-### `npm start`
+## 🛠️ Technologies Used
 
-Starts the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- HTML5
+- CSS3
+- JavaScript
+- React
+- Node.js
+- Express.js
+- MongoDB
+- Vercel (Deployment)
+- Git & GitHub (Version Control)
 
-### `npm run start:both`
+## ✨ Features
 
-Serves the built app and runs the backend at the same time.\
-Run the command `npm run build` for this command to work properly/
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- 🌎 Explore multiple countries and cultures
+- 📚 Learn about traditions, food, language, and geography
+- 🧠 Interactive quizzes to test cultural knowledge
+- 📱 Fully responsive design
+- ☁️ Deployed online using Vercel
+- 🔗 Front-end connected to a backend and database
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 👥 Authors
 
-### `npm test`
+This was a collaborative team project.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Contributors:
 
-### `npm run build`
+Andres Paredes – Front-End Developer
+Jeremy Fernandes - Back-End Developer
+Franco D'agostino - Front-End Developer
+Giuseppe D'agostino - Database Developer
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 📚 What We Learned
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+During this project, we:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Worked collaboratively using Git and GitHub
+- Built a full-stack web application
+- Connected a React front-end with a Node.js/Express backend
+- Used MongoDB to store and manage data
+- Implemented interactive quizzes using JavaScript
+- Practiced responsive web design
+- Deployed a web application using Vercel
 
-### `npm run eject`
+## 📄 License
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project was created for educational purposes as part of a collaborative academic project.
